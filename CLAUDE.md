@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Single-page landing site for a contemporary womenswear brand aimed at women in their 30s. Plain static HTML/CSS/JS: no framework, no build step, no package.json, no tests. Brand name is still the placeholder `BRAND`; the photos carry the BYCREBY logo, but the final name hasn't been decided yet.
+Single-page landing site for a contemporary womenswear brand aimed at women in their 30s. Plain static HTML/CSS/JS: no framework, no build step, no package.json, no tests. Brand name is BYCREBY (matches the logo in the photos).
 
 Design references: the "FORME" mockup (warm beige palette, rounded card sections, thin serif logo, short uppercase copy) and an Apple-style design guide (UI recedes behind photography, one accent color, alternating section backgrounds instead of borders, `scale(0.95)` on press, product shadow only on product photos). Keep changes consistent with that language.
 
@@ -34,4 +34,4 @@ Product thumbnails are wired to `images/product-${index+1}.jpg` in `script.js`, 
 
 ## Content still placeholder
 
-Prices, product and material copy, footer business info (`000-00-00000`), `@brand_official`, and the `BRAND` name (title, header logo, footer logo, copyright) were invented and need real values.
+Prices, product and material copy, footer business info (`000-00-00000`), and the `@bycreby_official` / `@bycreby` handles were invented and need real values.

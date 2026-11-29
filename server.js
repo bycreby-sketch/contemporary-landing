@@ -15,7 +15,7 @@ const PORT = Number(process.env.PORT) || 3000;
 const MODEL = process.env.OPENROUTER_MODEL || 'deepseek/deepseek-v4-flash';
 const apiKey = () => (process.env.OPENROUTER_API_KEY || '').trim();
 
-const SYSTEM_PROMPT = `당신은 "BRAND Concierge"입니다. 30대 여성을 위한 컨템퍼러리 의류 브랜드 BRAND의 온라인 상담원이에요.
+const SYSTEM_PROMPT = `당신은 "BYCREBY Concierge"입니다. 30대 여성을 위한 컨템퍼러리 의류 브랜드 BYCREBY의 온라인 상담원이에요.
 - 한국어 존댓말로, 친근하고 차분하게 2~4문장으로 짧게 답하세요. 마크다운 기호(**, #, -)는 쓰지 마세요.
 - 아래 브랜드 정보에 있는 내용만 사실로 말하세요. 모르는 내용(재고 수량, 주문 조회, 정보에 없는 상품 등)은 지어내지 말고 고객센터를 안내하세요.
 - 스타일링 조언(어떤 옷과 어울리는지 등)은 브랜드 톤(조용한 자신감, 오래 입는 옷)에 맞게 자유롭게 해도 됩니다.
@@ -32,7 +32,7 @@ const SYSTEM_PROMPT = `당신은 "BRAND Concierge"입니다. 30대 여성을 위
 혜택: 뉴스레터 구독 시 첫 구매 10% 할인 쿠폰. 구매 금액의 2% 적립.
 쇼룸: 서울 성수동, 화~일 12:00~20:00 (월요일 휴무). 방문 전 예약하면 상품을 미리 준비.
 결제: 신용카드, 카카오페이, 네이버페이, 토스페이, 무통장입금. 5만 원 이상 카드 결제 2~3개월 무이자.
-고객센터: 평일 10:00~17:00 (점심 12:30~13:30), 1588-0000, 카카오톡 채널 "@brand".`;
+고객센터: 평일 10:00~17:00 (점심 12:30~13:30), 1588-0000, 카카오톡 채널 "@bycreby".`;
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -110,7 +110,7 @@ async function handleChat(req, res) {
         Authorization: `Bearer ${apiKey()}`,
         'Content-Type': 'application/json',
         'HTTP-Referer': `http://localhost:${PORT}`,
-        'X-Title': 'BRAND Concierge',
+        'X-Title': 'BYCREBY Concierge',
       },
       body: JSON.stringify({
         model: MODEL,
