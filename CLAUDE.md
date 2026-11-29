@@ -22,6 +22,10 @@ Design references: the "FORME" mockup (warm beige palette, rounded card sections
 - `styles.css`: design tokens live in `:root` (colors `--ivory`/`--sand`/`--ink`, the single accent `--accent` #6E1F24, radii, `--section` spacing). Responsive breakpoints are at 1024/768/480px. A "Photo crops" block at the end sets per-slot `object-position` so faces survive cropping of the 4:5 portrait photos.
 - `script.js`: one IIFE wires all interactions by element IDs/classes from `index.html` (`#mainImage`, `.thumb[data-index]`, `.swatch[data-name][data-thumb]`, `.acc-item`, `#qtyMinus/#qtyPlus`, `#cartCount`, `#subscribeForm`, `#menuToggle`, `.reveal`). Renaming any of these hooks in HTML requires the matching change in JS. The `.js` class on `<html>` gates the scroll-reveal hidden state, so content stays visible without JS.
 
+### Chatbot widget (`chatbot.js` / `chatbot.css`)
+
+Self-contained: the JS injects its own markup into `<body>`, and the CSS reuses the `:root` tokens from `styles.css` (so it must load after it). Answers come from `getReply(text) → Promise<string>`, currently a keyword-scored lookup over the `KB` array plus a height-based `sizeAdvice` rule. All answers are invented placeholders. To connect a real AI backend, replace only the body of `getReply`; the UI already awaits it and shows a typing indicator and an error message. Message text is always set via `textContent`, so never switch it to `innerHTML`. `window.BrandChatbot` exposes `getReply/open/close` for headless tests.
+
 ### Image slot convention
 
 Images are referenced by fixed filenames in `images/` (`hero.jpg`, `collection-1..3.jpg`, `product-1..3.jpg`, `look-1..3.jpg`; see `images/README.md`). Every image sits inside a `.ph` container whose `data-label` is shown by CSS `::before`, and the `<img>` has `onerror="this.remove()"`. A missing file therefore degrades to a labeled beige placeholder instead of a broken image. Keep this pattern for any new image.
