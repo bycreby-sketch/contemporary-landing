@@ -2,3 +2,8 @@ CLAUDE.md
 .omc
 .gitignore
 images/README.md
+
+.env
+.env.example
+server.js
+README.md

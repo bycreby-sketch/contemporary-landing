@@ -10,7 +10,7 @@ Design references: the "FORME" mockup (warm beige palette, rounded card sections
 
 ## Commands
 
-- Preview: open `index.html` directly, or serve the folder on any static server (Python is not installed on this machine; Node is). Example: `npx serve .`
+- Preview: `node server.js` → http://localhost:3000 (zero-dependency; reads `.env`). Opening `index.html` directly also works, but the chatbot then uses keyword answers only. Python is not installed on this machine; Node is.
 - Deploy (Vercel CLI, logged in, team scope `is-9ed6`):
   `vercel deploy --prod --yes --project contemporary-landing`
   The folder name contains Korean characters and a comma, so `--project` must always be passed explicitly. Production URL: https://contemporary-landing.vercel.app
@@ -24,7 +24,7 @@ Design references: the "FORME" mockup (warm beige palette, rounded card sections
 
 ### Chatbot widget (`chatbot.js` / `chatbot.css`)
 
-Self-contained: the JS injects its own markup into `<body>`, and the CSS reuses the `:root` tokens from `styles.css` (so it must load after it). Answers come from `getReply(text) → Promise<string>`, currently a keyword-scored lookup over the `KB` array plus a height-based `sizeAdvice` rule. All answers are invented placeholders. To connect a real AI backend, replace only the body of `getReply`; the UI already awaits it and shows a typing indicator and an error message. Message text is always set via `textContent`, so never switch it to `innerHTML`. `window.BrandChatbot` exposes `getReply/open/close` for headless tests.
+Self-contained: the JS injects its own markup into `<body>`, and the CSS reuses the `:root` tokens from `styles.css` (so it must load after it). Answers come from `getReply(text) → Promise<string>`: it POSTs the conversation to `/api/chat` on `server.js`, which proxies to OpenRouter (`OPENROUTER_API_KEY`, `OPENROUTER_MODEL` = `deepseek/deepseek-v4-flash`, `PORT` in `.env`; the key never reaches the browser). The brand facts the AI may state live in `SYSTEM_PROMPT` in `server.js` and must be kept in sync with the `KB` array in `chatbot.js`. If the API is unavailable (`file://`, empty key → 503 `NO_API_KEY`, upstream error → 502), `getReply` falls back to `localReply`: a keyword-scored lookup over `KB` plus a height-based `sizeAdvice` rule. All brand facts are invented placeholders. `server.js` refuses to serve dotfiles, `server.js` and `CLAUDE.md`. The Vercel deploy is static only; the AI chat needs an `api/chat.js` serverless function before it will work in production. Message text is always set via `textContent`, so never switch it to `innerHTML`. `window.BrandChatbot` exposes `getReply/open/close` for headless tests.
 
 ### Image slot convention
 

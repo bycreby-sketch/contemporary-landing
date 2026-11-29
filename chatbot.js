@@ -1,8 +1,8 @@
 /* ==========================================================
    AI 챗봇 위젯
    - 답변 엔진: getReply(text) → Promise<string>
-     지금은 키워드 기반 임시 답변. 실제 AI API로 바꿀 때는
-     getReply 안쪽만 fetch 호출로 교체하면 된다.
+     server.js의 /api/chat(OpenRouter 프록시)을 먼저 쓰고,
+     실패하면 키워드 기반 localReply로 대체한다.
    - UI: 위젯 마크업을 JS로 주입하므로 index.html에는
      chatbot.css / chatbot.js 연결만 있으면 된다.
    ========================================================== */
@@ -142,11 +142,38 @@
     return best;
   }
 
-  async function getReply(text) {
+  // 키워드 기반 답변 (AI 서버를 못 쓸 때의 대체 엔진)
+  function localReply(text) {
     const sized = sizeAdvice(text);
     if (sized) return sized;
     const intent = matchIntent(text);
     return intent ? intent.answer : FALLBACK;
+  }
+
+  // AI 답변: 로컬 서버(server.js)의 /api/chat → OpenRouter.
+  // 파일을 직접 열었거나 키가 없거나 오류가 나면 키워드 답변으로 대체한다.
+  const history = [];
+  let aiAvailable = location.protocol.startsWith('http');
+
+  async function getReply(text) {
+    history.push({ role: 'user', content: text });
+    let reply = null;
+    if (aiAvailable) {
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: history.slice(-20) }),
+          signal: AbortSignal.timeout(20000),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.reply) reply = data.reply;
+        else if (res.status === 404 || data.error === 'NO_API_KEY') aiAvailable = false; // 다시 시도하지 않음
+      } catch { /* 네트워크 오류·타임아웃 → 대체 */ }
+    }
+    if (!reply) reply = localReply(text);
+    history.push({ role: 'assistant', content: reply });
+    return reply;
   }
 
   /* ---------- UI ---------- */
@@ -217,8 +244,6 @@
     return row;
   }
 
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-
   async function ask(text) {
     const q = text.trim();
     if (!q || busy) return;
@@ -228,7 +253,7 @@
     sendBtn.disabled = true;
     const typing = showTyping();
     try {
-      const [reply] = await Promise.all([getReply(q), wait(600 + Math.random() * 500)]);
+      const reply = await getReply(q);
       typing.remove();
       addMessage(reply, 'bot');
     } catch (err) {
