@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 브랜드명: 아래 <title>, 헤더 로고, 푸터 로고의 "BRAND" 세 곳을 바꾸세요 -->
+  <title>BRAND — Contemporary Womenswear</title>
+  <meta name="description" content="30대 여성을 위한 컨템퍼러리 의류. 조용한 자신감, 매일의 우아함.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 1. 헤더 -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="#top" class="logo">BRAND</a>
+      <nav class="nav" id="nav" aria-label="주요 메뉴">
+        <a href="#collection">Shop</a>
+        <a href="#collection">Collection</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-icons">
+        <button class="icon-btn" aria-label="검색">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        </button>
+        <button class="icon-btn cart" aria-label="장바구니">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. 히어로 -->
+    <section class="hero container">
+      <div class="hero-card ph" data-label="hero.jpg — 메인 화보 (가로형)">
+        <img src="images/hero.jpg" alt="카키 오버사이즈 블레이저와 스커트 셋업을 입고 의자에 앉은 모델" onerror="this.remove()">
+        <div class="hero-copy">
+          <h1 class="hero-title reveal">Quiet confidence,<br>everyday elegance</h1>
+          <a href="#collection" class="hero-link reveal">Explore the<br>collection <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <p class="hero-sub reveal">유행보다 오래 남는 옷. 30대의 일상과 취향에 맞춘 컨템퍼러리 웨어.</p>
+    </section>
+
+    <!-- 3. 컬렉션 -->
+    <section class="section bg-ivory" id="collection">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">The art of dressing</h2>
+          <a href="#product" class="text-link">Shop all <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="collection-grid">
+          <a href="#product" class="col-card col-sm reveal">
+            <div class="ph ratio-4-5" data-label="collection-1.jpg — 아우터">
+              <img src="images/collection-1.jpg" alt="차콜 워크 재킷 아우터 컬렉션" onerror="this.remove()">
+            </div>
+            <div class="col-meta">
+              <h3>Outerwear <span aria-hidden="true">↗</span></h3>
+              <p>계절이 바뀌어도 손이 가는 코트와 재킷.<br>구조적인 어깨, 부드러운 울.</p>
+            </div>
+          </a>
+          <a href="#product" class="col-card col-lg reveal">
+            <div class="ph ratio-1-1" data-label="collection-2.jpg — 니트 · 블라우스">
+              <img src="images/collection-2.jpg" alt="네이비 헨리넥 티셔츠" onerror="this.remove()">
+            </div>
+            <div class="col-meta">
+              <h3>Knit &amp; Blouse <span aria-hidden="true">↗</span></h3>
+              <p>피부에 닿는 감촉부터 생각했습니다.<br>출근부터 주말까지, 하나로.</p>
+            </div>
+          </a>
+          <a href="#product" class="col-card col-md reveal">
+            <div class="ph ratio-4-5" data-label="collection-3.jpg — 팬츠 · 스커트">
+              <img src="images/collection-3.jpg" alt="체크 셔츠와 와이드 데님 팬츠" onerror="this.remove()">
+            </div>
+            <div class="col-meta">
+              <h3>Pants &amp; Skirt <span aria-hidden="true">↗</span></h3>
+              <p>체형을 고려한 패턴으로<br>편안하지만 흐트러지지 않는 실루엣.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 브랜드 철학 -->
+    <section class="section bg-dark" id="about">
+      <div class="container narrow">
+        <p class="eyebrow reveal">Our philosophy</p>
+        <blockquote class="manifesto reveal">
+          “옷은 나를 증명하는 것이 아니라,<br>나답게 머물게 하는 것.”
+        </blockquote>
+        <div class="values">
+          <div class="value reveal">
+            <span class="value-num">01</span>
+            <h3>Conscious Material</h3>
+            <p>울, 리넨, 텐셀 등 오래 입을수록 좋아지는 소재를 고릅니다.</p>
+          </div>
+          <div class="value reveal">
+            <span class="value-num">02</span>
+            <h3>Considered Fit</h3>
+            <p>30대 여성의 실제 체형 데이터를 바탕으로 패턴을 다시 그렸습니다.</p>
+          </div>
+          <div class="value reveal">
+            <span class="value-num">03</span>
+            <h3>Lasting Design</h3>
+            <p>시즌이 지나도 어색하지 않은, 조용하고 단단한 디자인.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 시그니처 상품 -->
+    <section class="section bg-sand" id="product">
+      <div class="container">
+        <div class="product reveal">
+          <div class="product-gallery">
+            <div class="thumbs" role="tablist" aria-label="상품 이미지">
+              <button class="thumb ph is-active" data-index="0" data-label="1" aria-label="이미지 1">
+                <img src="images/product-1.jpg" alt="" onerror="this.remove()">
+              </button>
+              <button class="thumb ph" data-index="1" data-label="2" aria-label="이미지 2">
+                <img src="images/product-2.jpg" alt="" onerror="this.remove()">
+              </button>
+              <button class="thumb ph" data-index="2" data-label="3" aria-label="이미지 3">
+                <img src="images/product-3.jpg" alt="" onerror="this.remove()">
+              </button>
+            </div>
+            <div class="main-image ph" id="mainImage" data-label="product-1.jpg — 상품 대표컷 (세로형)">
+              <img src="images/product-1.jpg" alt="레이어드 헨리넥 티셔츠 러스트 컬러 착용 컷" id="mainImg" onerror="this.remove()">
+            </div>
+          </div>
+
+          <div class="product-info">
+            <p class="breadcrumb">Collection / Knit &amp; Tee / <strong>Layered Henley</strong></p>
+            <div class="product-title-row">
+              <h2 class="product-title">Layered Henley Tee</h2>
+              <button class="wish" id="wishBtn" aria-label="위시리스트에 추가" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>
+              </button>
+            </div>
+            <p class="price">₩ 89,000</p>
+
+            <div class="swatches" role="radiogroup" aria-label="색상">
+              <button class="swatch is-active" style="--c:#8A3B2A" role="radio" aria-checked="true" data-name="Rust" data-thumb="0" aria-label="러스트"></button>
+              <button class="swatch" style="--c:#1F2647" role="radio" aria-checked="false" data-name="Navy" data-thumb="2" aria-label="네이비"></button>
+            </div>
+            <p class="swatch-name">Color: <span id="swatchName">Rust</span></p>
+
+            <p class="desc">
+              안쪽에 톤이 다른 티셔츠를 덧댄 듯한 레이어드 헨리넥. 몸에 붙지 않게 떨어지는
+              부드러운 골지 저지와 앞판의 세로 절개선이 상체를 길고 단정하게 잡아줍니다.
+              데님에도, 슬랙스에도, 재킷 안에도 잘 어울립니다.
+            </p>
+
+            <div class="accordion">
+              <div class="acc-item">
+                <button class="acc-head" aria-expanded="false">Details <span class="acc-icon"></span></button>
+                <div class="acc-body"><p>레이어드 넥 · 3버튼 헨리 플라켓 · 앞판 세로 절개 · 밑단 메탈 로고 · Made in Korea</p></div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-head" aria-expanded="false">Size &amp; Fit <span class="acc-icon"></span></button>
+                <div class="acc-body"><p>S / M · 레이온 혼방 골지 저지 · 모델 175cm, S 착용 · 슬림하지만 답답하지 않은 레귤러 핏</p></div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-head" aria-expanded="false">Shipping &amp; Returns <span class="acc-icon"></span></button>
+                <div class="acc-body"><p>5만 원 이상 무료배송 · 수령 후 7일 이내 무료 교환·반품</p></div>
+              </div>
+            </div>
+
+            <div class="buy-row">
+              <div class="qty">
+                <button class="qty-btn" id="qtyMinus" aria-label="수량 줄이기">−</button>
+                <span id="qtyValue" aria-live="polite">1</span>
+                <button class="qty-btn" id="qtyPlus" aria-label="수량 늘리기">+</button>
+              </div>
+              <button class="btn btn-primary btn-block" id="addToCart">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 룩북 -->
+    <section class="section bg-ivory" id="lookbook">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">Lookbook — Autumn / Winter</h2>
+          <a href="#" class="text-link">@brand_official <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="look-grid">
+          <figure class="look ph reveal" data-label="look-1.jpg"><img src="images/look-1.jpg" alt="반팔 터틀넥 위에 레이스 슬립 드레스를 레이어드한 룩" loading="lazy" onerror="this.remove()"></figure>
+          <figure class="look ph reveal" data-label="look-2.jpg"><img src="images/look-2.jpg" alt="베이지와 블랙 버킷백" loading="lazy" onerror="this.remove()"></figure>
+          <figure class="look ph reveal" data-label="look-3.jpg"><img src="images/look-3.jpg" alt="시어 니트와 골드 이어링 옆모습" loading="lazy" onerror="this.remove()"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 뉴스레터 -->
+    <section class="section bg-sand newsletter">
+      <div class="container narrow center reveal">
+        <p class="eyebrow">Newsletter</p>
+        <h2 class="section-title">첫 구매 10% 혜택</h2>
+        <p class="lead">새 컬렉션 소식과 스타일링 노트를 가장 먼저 보내드려요.</p>
+        <form class="subscribe" id="subscribeForm" novalidate>
+          <label for="email" class="sr-only">이메일</label>
+          <input type="email" id="email" placeholder="이메일 주소를 입력하세요" required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. 푸터 -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#top" class="logo">BRAND</a>
+          <p class="footer-tag">Objects for everyday rituals — of dressing.</p>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <h4>Shop</h4>
+            <a href="#collection">Outerwear</a>
+            <a href="#collection">Knit &amp; Blouse</a>
+            <a href="#collection">Pants &amp; Skirt</a>
+          </div>
+          <div>
+            <h4>About</h4>
+            <a href="#about">Philosophy</a>
+            <a href="#lookbook">Lookbook</a>
+            <a href="#">Stores</a>
+          </div>
+          <div>
+            <h4>Help</h4>
+            <a href="#">FAQ</a>
+            <a href="#">Shipping</a>
+            <a href="#">Returns</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <p>상호명 · 대표자 · 사업자등록번호 000-00-00000 · 통신판매업신고 0000-서울-0000</p>
+        <p>© 2026 BRAND. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
